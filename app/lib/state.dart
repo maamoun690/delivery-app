@@ -6,8 +6,8 @@ import 'config.dart';
 final tabIndex = ValueNotifier<int>(0);
 
 const statusFr = {
-  'pending': 'En attente', 'accepted': 'AcceptÃ©e', 'preparing': 'En prÃ©paration', 'ready': 'PrÃªte',
-  'picked_up': 'Chez le livreur', 'on_the_way': 'En route', 'delivered': 'LivrÃ©e', 'cancelled': 'AnnulÃ©e',
+  'pending': 'En attente', 'accepted': 'Acceptée', 'preparing': 'En préparation', 'ready': 'Prête',
+  'picked_up': 'Chez le livreur', 'on_the_way': 'En route', 'delivered': 'Livrée', 'cancelled': 'Annulée',
 };
 
 Color _hex(String h) {

@@ -57,7 +57,7 @@ class _CartState extends State<CartScreen> {
       await Api.post('/orders', _body());
       cart.clear();
       tabIndex.value = 2;
-      m.showSnackBar(const SnackBar(content: Text('Commande envoyÃ©e !')));
+      m.showSnackBar(const SnackBar(content: Text('Commande envoyée !')));
     } on ApiError catch (e) {
       m.showSnackBar(SnackBar(content: Text(e.message)));
     }
@@ -118,7 +118,7 @@ class _CartState extends State<CartScreen> {
               TextField(
                 controller: note,
                 onChanged: (v) => cart.note = v.trim(),
-                decoration: const InputDecoration(labelText: 'Note supplÃ©mentaire', hintText: 'Ex : une serviette en plus', border: OutlineInputBorder()),
+                decoration: const InputDecoration(labelText: 'Note supplémentaire', hintText: 'Ex : une serviette en plus', border: OutlineInputBorder()),
               ),
               const SizedBox(height: 12),
               Row(children: [
@@ -146,8 +146,8 @@ class _CartState extends State<CartScreen> {
                       if (n(q['store_discount']) > 0) _row('Remise', '-${tnd(n(q['store_discount']))}', color: Colors.green),
                       if (n(q['coupon_discount']) > 0) _row('Code ${q['coupon_code']}', '-${tnd(n(q['coupon_discount']))}', color: Colors.green),
                       if (n(q['points_discount']) > 0) _row('Points', '-${tnd(n(q['points_discount']))}', color: Colors.green),
-                      if (n(q['wallet_used']) > 0) _row('Solde utilisÃ©', '-${tnd(n(q['wallet_used']))}', color: Colors.green),
-                      for (final p in q['pickups']) _row('Livraison Â· ${p['store_name']} (${n(p['distance_km']).toStringAsFixed(1)} km)', tnd(n(p['delivery_fee']))),
+                      if (n(q['wallet_used']) > 0) _row('Solde utilisé', '-${tnd(n(q['wallet_used']))}', color: Colors.green),
+                      for (final p in q['pickups']) _row('Livraison · ${p['store_name']} (${n(p['distance_km']).toStringAsFixed(1)} km)', tnd(n(p['delivery_fee']))),
                       const Divider(),
                       _row('Total', tnd(n(q['total'])), bold: true),
                     ]),
@@ -162,7 +162,7 @@ class _CartState extends State<CartScreen> {
                 child: FilledButton(
                   style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
                   onPressed: (q == null || busy) ? null : _order,
-                  child: Text(q == null ? 'Passer la commande' : 'Passer la commande Â· ${tnd(n(q['total']))}'),
+                  child: Text(q == null ? 'Passer la commande' : 'Passer la commande · ${tnd(n(q['total']))}'),
                 ),
               ),
             ),
@@ -182,7 +182,7 @@ class AddressesScreen extends StatelessWidget {
         icon: const Icon(Icons.add), label: const Text('Nouvelle adresse'),
       ),
       body: s.addresses.isEmpty
-          ? const Center(child: Text('Aucune adresse enregistrÃ©e'))
+          ? const Center(child: Text('Aucune adresse enregistrée'))
           : ListView(children: [
               for (final a in s.addresses)
                 ListTile(
@@ -213,7 +213,7 @@ class _NewAddressState extends State<NewAddressScreen> {
     var perm = await Geolocator.checkPermission();
     if (perm == LocationPermission.denied) perm = await Geolocator.requestPermission();
     if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) {
-      if (mounted) showMsg(context, 'Autorise la localisation dans les paramÃ¨tres');
+      if (mounted) showMsg(context, 'Autorise la localisation dans les paramètres');
       return;
     }
     final p = await Geolocator.getCurrentPosition();
@@ -223,7 +223,7 @@ class _NewAddressState extends State<NewAddressScreen> {
   }
 
   Future<void> _save() async {
-    if (text.text.trim().isEmpty) return showMsg(context, 'Ã‰cris ton adresse (rue, repÃ¨re...)');
+    if (text.text.trim().isEmpty) return showMsg(context, 'Écris ton adresse (rue, repère...)');
     final s = context.read<Session>();
     final nav = Navigator.of(context), m = ScaffoldMessenger.of(context);
     setState(() => busy = true);
@@ -256,7 +256,7 @@ class _NewAddressState extends State<NewAddressScreen> {
           Padding(
             padding: const EdgeInsets.all(16),
             child: Column(children: [
-              const Text('Touche la carte pour placer le repÃ¨re', style: TextStyle(color: Colors.grey)),
+              const Text('Touche la carte pour placer le repère', style: TextStyle(color: Colors.grey)),
               const SizedBox(height: 8),
               TextField(controller: label, decoration: const InputDecoration(labelText: 'Nom (Maison, Travail...)', border: OutlineInputBorder())),
               const SizedBox(height: 8),

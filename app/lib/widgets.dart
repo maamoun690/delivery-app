@@ -40,7 +40,7 @@ class LoaderState extends State<Loader> {
             return Center(
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 Text('${snap.error}', textAlign: TextAlign.center),
-                TextButton(onPressed: reload, child: const Text('RÃ©essayer')),
+                TextButton(onPressed: reload, child: const Text('Réessayer')),
               ]),
             );
           }

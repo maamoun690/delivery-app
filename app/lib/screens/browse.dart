@@ -25,7 +25,7 @@ class HomeScreen extends StatelessWidget {
                   child: InkWell(
                     onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => const AddressesScreen())),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      const Text('Livrer Ã ', style: TextStyle(color: Colors.grey)),
+                      const Text('Livrer à', style: TextStyle(color: Colors.grey)),
                       Row(children: [
                         Icon(Icons.place, color: s.primary),
                         Flexible(child: Text('${s.selectedAddress?['address_text'] ?? 'Choisir une adresse'}', overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16))),
@@ -44,7 +44,7 @@ class HomeScreen extends StatelessWidget {
                   filled: true,
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(28), borderSide: BorderSide.none),
                 ),
-                onSubmitted: (q) => Navigator.push(c, MaterialPageRoute(builder: (_) => StoresScreen(title: 'RÃ©sultats', query: q))),
+                onSubmitted: (q) => Navigator.push(c, MaterialPageRoute(builder: (_) => StoresScreen(title: 'Résultats', query: q))),
               ),
               if (banners.isNotEmpty) ...[
                 const SizedBox(height: 16),
@@ -109,7 +109,7 @@ class StoresScreen extends StatelessWidget {
         }),
         builder: (c, d) {
           final l = d as List;
-          if (l.isEmpty) return const Center(child: Text('Aucun rÃ©sultat'));
+          if (l.isEmpty) return const Center(child: Text('Aucun résultat'));
           return ListView(padding: const EdgeInsets.all(12), children: [
             for (final s in l)
               Card(
@@ -119,9 +119,9 @@ class StoresScreen extends StatelessWidget {
                   subtitle: Text([
                     '${s['prep_time_min']} min',
                     if (s['distance_km'] != null) '${n(s['distance_km']).toStringAsFixed(1)} km',
-                    s['rating_avg'] == null ? 'Nouveau' : 'â˜… ${s['rating_avg']}',
-                  ].join(' Â· ')),
-                  trailing: '${s['is_open']}' == '0' ? const Text('FermÃ©') : const Icon(Icons.chevron_right),
+                    s['rating_avg'] == null ? 'Nouveau' : '★ ${s['rating_avg']}',
+                  ].join(' · ')),
+                  trailing: '${s['is_open']}' == '0' ? const Text('Fermé') : const Icon(Icons.chevron_right),
                   onTap: () { if ('${s['is_partner']}' == '0') { showMsg(c, 'Pas encore partenaire : commande indisponible pour le moment'); return; } Navigator.push(c, MaterialPageRoute(builder: (_) => StoreScreen(id: s['id']))); },
                 ),
               ),
@@ -216,7 +216,7 @@ class _ProductSheetState extends State<ProductSheet> {
         ));
     final m = ScaffoldMessenger.of(context);
     Navigator.pop(context);
-    m.showSnackBar(const SnackBar(content: Text('AjoutÃ© au panier')));
+    m.showSnackBar(const SnackBar(content: Text('Ajouté au panier')));
   }
 
   @override
@@ -260,7 +260,7 @@ class _ProductSheetState extends State<ProductSheet> {
               Text('$qty', style: const TextStyle(fontSize: 18)),
               IconButton(onPressed: () => setState(() => qty++), icon: const Icon(Icons.add_circle_outline)),
               const SizedBox(width: 8),
-              Expanded(child: FilledButton(onPressed: valid ? _add : null, child: Text('Ajouter Â· ${tnd(total)}'))),
+              Expanded(child: FilledButton(onPressed: valid ? _add : null, child: Text('Ajouter · ${tnd(total)}'))),
             ]),
           ]),
         ),

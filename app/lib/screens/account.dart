@@ -48,17 +48,17 @@ class _LoginState extends State<LoginScreen> {
               const SizedBox(height: 24),
               if (register) TextField(controller: name, decoration: const InputDecoration(labelText: 'Nom', border: OutlineInputBorder())),
               if (register) const SizedBox(height: 12),
-              TextField(controller: phone, keyboardType: TextInputType.phone, decoration: const InputDecoration(labelText: 'TÃ©lÃ©phone', border: OutlineInputBorder())),
+              TextField(controller: phone, keyboardType: TextInputType.phone, decoration: const InputDecoration(labelText: 'Téléphone', border: OutlineInputBorder())),
               const SizedBox(height: 12),
               TextField(controller: pw, obscureText: true, decoration: const InputDecoration(labelText: 'Mot de passe', border: OutlineInputBorder())),
               const SizedBox(height: 20),
               SizedBox(
                 width: double.infinity,
-                child: FilledButton(onPressed: busy ? null : _go, child: Text(register ? 'CrÃ©er mon compte' : 'Se connecter')),
+                child: FilledButton(onPressed: busy ? null : _go, child: Text(register ? 'Créer mon compte' : 'Se connecter')),
               ),
               TextButton(
                 onPressed: () => setState(() => register = !register),
-                child: Text(register ? 'J\'ai dÃ©jÃ  un compte' : 'CrÃ©er un compte'),
+                child: Text(register ? 'J\'ai déjà un compte' : 'Créer un compte'),
               ),
             ]),
           ),
@@ -118,7 +118,7 @@ class _OrdersState extends State<OrdersScreen> {
               for (final o in l)
                 ListTile(
                   leading: const Icon(Icons.receipt_long),
-                  title: Text('Commande #${o['id']} Â· ${statusFr[o['status']] ?? o['status']}'),
+                  title: Text('Commande #${o['id']} · ${statusFr[o['status']] ?? o['status']}'),
                   subtitle: Text('${o['created_at']}'.length >= 16 ? '${o['created_at']}'.substring(0, 16) : '${o['created_at']}'),
                   trailing: Text(tnd(n(o['total'])), style: const TextStyle(fontWeight: FontWeight.bold)),
                 ),
@@ -150,7 +150,7 @@ class ProfileScreen extends StatelessWidget {
     final m = ScaffoldMessenger.of(c);
     try {
       await Api.post(path, body);
-      m.showSnackBar(const SnackBar(content: Text('Candidature envoyÃ©e, elle sera examinÃ©e')));
+      m.showSnackBar(const SnackBar(content: Text('Candidature envoyée, elle sera examinée')));
     } on ApiError catch (e) {
       m.showSnackBar(SnackBar(content: Text(e.message)));
     }
@@ -198,7 +198,7 @@ class ProfileScreen extends StatelessWidget {
           onTap: () async {
             final v = await showDialog<String>(
               context: context,
-              builder: (_) => SimpleDialog(title: const Text('Ton vÃ©hicule'), children: [
+              builder: (_) => SimpleDialog(title: const Text('Ton véhicule'), children: [
                 for (final x in ['moto', 'velo', 'voiture']) SimpleDialogOption(onPressed: () => Navigator.pop(context, x), child: Text(x)),
               ]),
             );
@@ -213,7 +213,7 @@ class ProfileScreen extends StatelessWidget {
             if (v != null && v.isNotEmpty && context.mounted) _send(context, '/apply/partner', {'business_name': v});
           },
         ),
-        ListTile(leading: const Icon(Icons.logout), title: const Text('DÃ©connexion'), onTap: s.logout),
+        ListTile(leading: const Icon(Icons.logout), title: const Text('Déconnexion'), onTap: s.logout),
       ]),
     );
   }
